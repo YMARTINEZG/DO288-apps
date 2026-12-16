@@ -1,6 +1,5 @@
 #!/bin/bash
 set -e
-echo "Setting MY_SERVER_PORT to 8085...!!!"
+echo "Setting SERVER_PORT to 8085...!!!"
 echo "--> Installing application source"
 /usr/libexec/s2i/assemble
-export MY_SERVER_PORT=8085
