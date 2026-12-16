@@ -22,10 +22,8 @@ func main() {
 	signal.Notify(signals, os.Interrupt, syscall.SIGTERM)
     val := os.Getenv("SERVER_PORT")
     fmt.Println("Value of SERVER_PORT = ",val)
-    val1 := os.Getenv("PORT")
-    fmt.Println("Value of PORT = ",val1)	
 	port := 8080
-	if strValue, ok := os.LookupEnv("PORT"); ok {
+	if strValue, ok := os.LookupEnv("SERVER_PORT"); ok {
 		if intValue, err := strconv.Atoi(strValue); err == nil {
 			port = intValue
 		}
@@ -34,7 +32,7 @@ func main() {
 	srv := &http.Server{Addr: fmt.Sprintf(":%d", port)}
 	go func() {
 		http.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
-			fmt.Fprintf(w, "Hello, World! I am using %s by the way.", runtime.Version())
+			fmt.Fprintf(w, "Hello, GO World! I am using %s by the way.", runtime.Version())
 		})
 
 		if err := srv.ListenAndServe(); err != http.ErrServerClosed {
