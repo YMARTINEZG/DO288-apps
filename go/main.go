@@ -20,7 +20,8 @@ func main() {
 	ctx := context.Background()
 	signals := make(chan os.Signal, 1)
 	signal.Notify(signals, os.Interrupt, syscall.SIGTERM)
-
+        val := os.Getenv("SERVER_PORT")
+        fmt.Println("Value of SERVER_PORT = ",val)
 	port := 8080
 	if strValue, ok := os.LookupEnv("PORT"); ok {
 		if intValue, err := strconv.Atoi(strValue); err == nil {
